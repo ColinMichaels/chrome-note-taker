@@ -3,7 +3,6 @@
 (function() {
     'use strict';
 
-    let formData = {};
     let isLoginForm = false;
 
     // Function to detect if a form is likely a login form

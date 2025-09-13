@@ -188,8 +188,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     linkUrlInput.value = url;
 
                     // Generate title
-                    const title = await getTitleFromUrl(url);
-                    linkTitleInput.value = title;
+                    linkTitleInput.value = await getTitleFromUrl(url);
 
                     // Clear paste input
                     pasteUrlInput.value = '';

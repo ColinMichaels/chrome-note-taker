@@ -123,7 +123,7 @@ The content script automatically detects:
 8. Open a Pull Request
 
 ## 📝 License
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+This project is licensed under the MIT License .
 ## 🐛 Issues & Support
 If you encounter any issues or have feature requests:
 1. Check the existing issues on GitHub
