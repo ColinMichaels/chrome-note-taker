@@ -1,0 +1,277 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        --primary-color: #bb86fc;
+        --primary-variant-color: #3700b3;
+        --secondary-color: #03dac6;
+        --danger-color: #cf6679;
+    }
+}
+
+@layer components {
+    /* Tab content visibility */
+    .tab-content {
+        @apply hidden;
+    }
+
+    .tab-content.active {
+        @apply block;
+    }
+
+    /* Tab buttons - light mode default, dark mode overrides */
+    .tab-btn {
+        @apply flex-1 px-3 py-3 text-base font-medium cursor-pointer bg-transparent border-none border-b-2 border-transparent opacity-70 transition-all duration-200 ease-in-out;
+        @apply text-gray-800 hover:bg-gray-200 focus:outline-none;
+        @apply dark:text-gray-100 dark:hover:bg-gray-700;
+    }
+
+    .tab-btn.active {
+        @apply border-b-primary-500 opacity-100;
+        @apply bg-gray-100;
+        @apply dark:bg-gray-800;
+    }
+
+    /* Theme toggle button */
+    .theme-btn {
+        @apply p-2 rounded-lg bg-transparent border cursor-pointer transition-all duration-200;
+        @apply border-gray-300 text-gray-800 hover:bg-gray-100 hover:border-primary-500;
+        @apply dark:border-gray-600 dark:text-gray-100 dark:hover:bg-gray-700 dark:hover:border-primary-500;
+    }
+
+    /* Paste helper box */
+    .paste-helper {
+        @apply mb-6 p-4 rounded-lg border border-dashed;
+        @apply bg-gray-50 border-gray-300;
+        @apply dark:bg-gray-900 dark:border-gray-600;
+    }
+
+    /* Form inputs */
+    .form-input {
+        @apply px-3 py-3 rounded-lg text-sm border transition-colors duration-200;
+        @apply focus:outline-none focus:border-primary-500 focus:ring-2 focus:ring-primary-500 focus:ring-opacity-20;
+        @apply bg-white border-gray-300 text-gray-900 placeholder-gray-500;
+        @apply dark:bg-gray-900 dark:border-gray-700 dark:text-gray-100 dark:placeholder-gray-400;
+    }
+
+    .form-input.paste-input {
+        @apply border-primary-500;
+        @apply bg-gray-100;
+        @apply dark:bg-gray-800;
+    }
+
+    /* Primary button */
+    .btn-primary {
+        @apply bg-primary-700 text-white font-bold border-none px-3 py-3 rounded-lg cursor-pointer;
+        @apply transition-colors duration-200 hover:bg-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-opacity-50;
+    }
+
+    /* Secondary button */
+    .btn-secondary {
+        @apply bg-transparent border px-4 py-2 rounded-lg cursor-pointer transition-all duration-200;
+        @apply hover:bg-primary-500 hover:border-primary-500 hover:text-white;
+        @apply border-gray-300 text-gray-800;
+        @apply dark:border-gray-700 dark:text-gray-100;
+    }
+
+    /* Item cards (notes, links, credentials) */
+    .item-card {
+        @apply px-4 py-3 rounded-lg mb-2 flex justify-between items-center;
+        @apply bg-white border border-gray-200 shadow-sm;
+        @apply dark:bg-gray-800 dark:border-gray-700 dark:shadow-none;
+    }
+
+    /* Action buttons base */
+    .action-btn {
+        @apply bg-transparent border-none cursor-pointer px-2 py-1 rounded transition-colors duration-200;
+    }
+
+    /* Delete button */
+    .delete-btn {
+        @apply action-btn text-danger-500 text-lg font-bold pl-2;
+        @apply hover:bg-gray-100;
+        @apply dark:hover:bg-gray-700;
+    }
+
+    /* Copy button */
+    .copy-btn {
+        @apply action-btn text-base;
+        @apply text-gray-600 hover:bg-gray-100;
+        @apply dark:text-gray-300 dark:hover:bg-gray-700;
+    }
+
+    /* Expand button */
+    .expand-btn {
+        @apply action-btn text-sm;
+        @apply text-gray-600 hover:bg-gray-100;
+        @apply dark:text-gray-300 dark:hover:bg-gray-700;
+    }
+
+    /* Show password button */
+    .show-password-btn {
+        @apply action-btn text-base px-1 py-0.5;
+        @apply text-gray-600 hover:bg-gray-100;
+        @apply dark:text-gray-300 dark:hover:bg-gray-700;
+    }
+
+    /* Note item structure */
+    .note-item {
+        @apply flex-col items-stretch p-0;
+    }
+
+    /* Note header */
+    .note-header {
+        @apply flex justify-between items-center px-4 py-3 cursor-pointer border-b;
+        @apply border-gray-200;
+        @apply dark:border-gray-600;
+    }
+
+    /* Note content */
+    .note-content {
+        @apply px-4 py-4 text-sm leading-relaxed transition-all duration-300 overflow-hidden;
+        @apply text-gray-700;
+        @apply dark:text-gray-300;
+    }
+
+    /* Helper text */
+    .helper-text {
+        @apply text-gray-600;
+        @apply dark:text-gray-400;
+    }
+
+    /* Context text (in links) */
+    .context {
+        @apply text-gray-500;
+        @apply dark:text-gray-400;
+    }
+
+    /* Link styling */
+    .link-content a {
+        @apply transition-colors duration-200 font-medium;
+        @apply text-primary-600 hover:text-primary-700 hover:underline;
+        @apply dark:text-primary-400 dark:hover:text-primary-300;
+    }
+
+    /* Warning text */
+    .warning {
+        @apply text-danger-500;
+    }
+
+    /* Badge styles */
+    .auto-saved-badge {
+        @apply text-secondary-500;
+    }
+
+    .updated-badge {
+        @apply text-green-500;
+    }
+
+    /* Password field */
+    .password-field {
+        @apply font-mono text-sm;
+        @apply text-secondary-600;
+        @apply dark:text-secondary-400;
+    }
+
+    /* App container */
+    .app-container {
+        @apply transition-colors duration-200;
+        @apply bg-white shadow-lg border border-gray-200;
+        @apply dark:bg-gray-800 dark:shadow-2xl dark:border-gray-700;
+    }
+
+    /* Header */
+    header {
+        @apply border-gray-200;
+        @apply dark:border-gray-700;
+    }
+
+    /* Footer */
+    footer {
+        @apply border-gray-200;
+        @apply dark:border-gray-700;
+    }
+
+    /* Body */
+    body {
+        @apply transition-colors duration-200;
+        @apply bg-gray-50 text-gray-900;
+        @apply dark:bg-gray-900 dark:text-gray-100;
+    }
+
+    /* Note content collapsed/expanded states */
+    .note-content.collapsed {
+        @apply max-h-0 py-0;
+    }
+
+    .note-content.expanded {
+        @apply max-h-96 py-4;
+    }
+
+    /* Focus states */
+    .form-input:focus {
+        @apply bg-white;
+        @apply dark:bg-gray-800;
+    }
+
+    /* Credential details styling */
+    .cred-details {
+        @apply text-gray-700;
+        @apply dark:text-gray-300;
+    }
+
+    .cred-details span {
+        @apply text-gray-600;
+        @apply dark:text-gray-400;
+    }
+
+    /* Link item content */
+    .link-content {
+        @apply text-gray-800;
+        @apply dark:text-gray-200;
+    }
+
+    /* Note title */
+    .note-title {
+        @apply text-gray-800;
+        @apply dark:text-gray-200;
+    }
+
+    /* Credential site name */
+    .cred-content > div:first-child {
+        @apply text-gray-800;
+        @apply dark:text-gray-200;
+    }
+
+    /* Tab navigation */
+    .tab-nav {
+        @apply border-gray-200;
+        @apply dark:border-gray-700;
+    }
+
+    /* Main content area */
+    main {
+        @apply text-gray-800;
+        @apply dark:text-gray-200;
+    }
+
+    /* Form labels and text */
+    form {
+        @apply text-gray-800;
+        @apply dark:text-gray-200;
+    }
+
+    /* List items */
+    ul {
+        @apply text-gray-800;
+        @apply dark:text-gray-200;
+    }
+
+    /* Strong elements in credentials */
+    strong {
+        @apply text-gray-900;
+        @apply dark:text-gray-100;
+    }
+}

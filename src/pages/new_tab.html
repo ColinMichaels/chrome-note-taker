@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="../styles/new_tab.css">
+</head>
+
+<body class="font-sans m-0 flex justify-center items-start h-screen overflow-hidden bg-gray-50 text-gray-900 dark:bg-gray-900 dark:text-gray-100">
+<div class="app-container w-full max-w-2xl h-screen max-h-screen rounded-2xl flex flex-col mt-4">
+    <header class="px-6 pt-5 pb-0 border-b flex justify-between items-center">
+        <nav class="tab-nav flex flex-1">
+            <button class="tab-btn active" data-tab="notes">📝 Notes</button>
+            <button class="tab-btn" data-tab="links">🔗 Links</button>
+            <button class="tab-btn" data-tab="creds">🔐 Credentials</button>
+        </nav>
+        <div class="theme-toggle ml-4">
+            <button id="theme-toggle-btn" class="theme-btn">
+                <span class="theme-icon text-lg">🌙</span>
+            </button>
+        </div>
+    </header>
+
+    <main class="flex-grow overflow-y-auto px-6 py-5">
+        <div id="notes" class="tab-content active">
+            <form id="note-form" class="flex flex-col gap-3 mb-6">
+                <textarea id="note-input" class="form-input resize-y" placeholder="Write down your thoughts..." rows="4" required></textarea>
+                <button type="submit" class="btn-primary">Add Note</button>
+            </form>
+            <ul id="note-list" class="list-none p-0"></ul>
+        </div>
+
+        <div id="links" class="tab-content">
+            <form id="link-form" class="flex flex-col gap-3 mb-6">
+                <input type="text" id="link-title-input" class="form-input" placeholder="Link Title" required>
+                <input type="url" id="link-url-input" class="form-input" placeholder="https://..." required>
+                <button type="submit" class="btn-primary">Add Link</button>
+            </form>
+            <div class="paste-helper">
+                <p class="helper-text m-0 mb-3 text-xs text-center">💡 Tip: Paste a URL here and we'll auto-fill the title!</p>
+                <input type="url" id="paste-url-input" class="form-input paste-input" placeholder="Paste URL here to auto-fill form above...">
+            </div>
+            <ul id="link-list" class="list-none p-0"></ul>
+        </div>
+
+        <div id="creds" class="tab-content">
+            <form id="cred-form" class="flex flex-col gap-3 mb-6">
+                <input type="text" id="cred-site-input" class="form-input" placeholder="Website" required>
+                <input type="text" id="cred-user-input" class="form-input" placeholder="Username" required>
+                <input type="text" id="cred-pass-input" class="form-input" placeholder="Password" required>
+                <button type="submit" class="btn-primary">Add Credential</button>
+            </form>
+            <p class="warning text-xs text-center -mt-4 mb-4">⚠️ For non-sensitive data only.</p>
+            <ul id="cred-list" class="list-none p-0"></ul>
+        </div>
+    </main>
+
+    <footer class="p-4 text-center border-t">
+        <button id="open-default-tab-btn" class="btn-secondary">Open Default New Tab</button>
+    </footer>
+</div>
+<script src="../scripts/new_tab.js"></script>
+</body>
+</html>
